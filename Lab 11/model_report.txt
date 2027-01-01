@@ -1,1 +1,27 @@
+Dataset: Student Performance Factors
+Processed file: student_performance_cleaned.csv
+Prediction target: Exam_Score
+Task type: Regression
 
+Train-test split: 80% training and 20% testing
+Training rows: 5285
+Testing rows: 1322
+Input features: 27
+
+Model used: Linear Regression
+
+Evaluation results:
+MAE: 0.45
+RMSE: 1.8
+R2 Score: 0.7696
+
+Interpretation:
+MAE 0.45 means the predicted exam score is wrong by about 0.45 marks on average.
+RMSE is 1.8 marks.
+R2 score 0.7696 means the model explains about 76.96% of the variation in exam scores.
+
+The trained model was saved as exam_score_model.pkl using joblib.
+The feature names were saved as model_features.pkl.
+
+Limitation:
+Linear Regression assumes a mostly straight-line relationship. A more advanced model may give better predictions for complex patterns.
