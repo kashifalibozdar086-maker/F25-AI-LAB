@@ -1,0 +1,30 @@
+Lab 12 - Flask Exam Score Predictor
+
+This Flask application uses the Linear Regression model trained in Lab 11.
+The prediction target is Exam_Score.
+
+How the app works:
+1. The app loads exam_score_model.pkl using joblib.
+2. It also loads model_features.pkl to keep the same feature order used during training.
+3. The user enters student details in the HTML form.
+4. Numeric values are checked before prediction.
+5. Category values are converted into one-hot encoded columns.
+6. The app calls model.predict() and displays the predicted exam score.
+7. If an invalid value is entered, the app shows an error instead of making a prediction.
+
+Test results:
+Valid Test 1:
+Default form values were used.
+Predicted Exam Score: 61.51
+
+Valid Test 2:
+Hours Studied was changed to 30.
+Attendance was changed to 95.
+Previous Score was changed to 90.
+Predicted Exam Score: 68.16
+
+Invalid Test:
+Attendance was changed to 150.
+Error shown: Attendance must be between 0 and 100.
+
+The prediction is only a model estimate. It is not a guaranteed exam result.
