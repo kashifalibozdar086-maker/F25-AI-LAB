@@ -1,0 +1,83 @@
+Lab 13 - Titanic Survival Classification
+
+Dataset:
+The dataset used in this lab is train.csv from the Kaggle competition
+"Titanic - Machine Learning from Disaster".
+Dataset source: https://www.kaggle.com/competitions/titanic/data
+
+The dataset contains 891 passenger records and 12 columns.
+The prediction target is Survived.
+Survived = 1 means the passenger survived.
+Survived = 0 means the passenger did not survive.
+
+Selected input features:
+Pclass, Sex, Age, SibSp, Parch, Fare and Embarked.
+
+PassengerId, Name, Ticket and Cabin were not selected as input features.
+Survived was separated from the input features because it is the target.
+
+Exploratory data analysis:
+Out of 891 passengers, 342 survived and 549 did not survive.
+The survival rate was about 74.2% for female passengers and 18.9% for male passengers.
+The survival rate was about 63.0% for Class 1, 47.3% for Class 2 and 24.2% for Class 3.
+Age had 177 missing values, Cabin had 687 missing values and Embarked had 2 missing values.
+There were 0 duplicate rows.
+
+Preprocessing:
+Numeric missing values were filled using the median from the training data.
+Category missing values were filled using the most common value from the training data.
+Sex and Embarked were converted into numeric columns using one-hot encoding.
+Numeric values were scaled using StandardScaler.
+
+The preprocessing was placed inside a pipeline and fitted only on the training data.
+This avoids data leakage because information from the test data is not used during training.
+
+Train-test split:
+The data was divided into 712 training rows and 179 testing rows.
+The split used test_size=0.2, random_state=42 and stratify=y.
+Stratification keeps a similar survived and did-not-survive ratio in both parts.
+
+Models and test accuracy:
+Decision Tree: 81.56%
+Random Forest: 81.56%
+SVM: 81.56%
+Logistic Regression: 80.45%
+
+Model settings:
+Logistic Regression used max_iter=1000.
+Decision Tree used random_state=42.
+Random Forest used 200 trees and random_state=42.
+SVM used the default SVC settings.
+
+Best model:
+Decision Tree, Random Forest and SVM had the same highest test accuracy.
+The saved pipeline uses Decision Tree because it was the first model with the highest accuracy in the comparison.
+
+The best model correctly predicted 146 out of 179 test passengers.
+It made 33 wrong predictions.
+Its confusion matrix was:
+[[97 13]
+ [20 49]]
+
+Limitation:
+The highest accuracy on one test split does not guarantee the best result for every new passenger.
+The model uses historical Titanic data, so its prediction is only an estimate and not a certain outcome.
+
+Flask application:
+The Flask app loads best_survival_pipeline.pkl using joblib.
+The user enters passenger class, sex, age, family counts, ticket fare and embarked port.
+The saved pipeline applies the same preprocessing used during training and then makes a prediction.
+Invalid or missing values show an error message.
+
+Application tests:
+Valid Test 1:
+Class 3, Male, Age 30, SibSp 0, Parch 0, Fare 10, Embarked S.
+Result: Survived.
+
+Valid Test 2:
+Class 1, Female, Age 25, SibSp 0, Parch 0, Fare 80, Embarked C.
+Result: Survived.
+
+Invalid Test:
+Age was left empty.
+Error shown: Age is required. Please enter the passenger age.
