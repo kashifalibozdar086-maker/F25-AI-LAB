@@ -1,0 +1,22 @@
+Create a simple single-page Flask web application for my Lab 12.
+
+Dataset: Student Performance Factors
+Cleaned dataset file: student_performance_cleaned.csv
+Prediction target: Exam_Score
+Task type: Regression
+Saved model file: exam_score_model.pkl
+Saved feature names file: model_features.pkl
+
+The app must load the saved model and feature names using joblib.
+It must contain input fields for the student details, a Predict button, and a clearly displayed predicted exam score.
+Numeric inputs must be validated. Attendance and Previous Score must be between 0 and 100.
+Category inputs must be dropdowns.
+The app must convert category values into the same one-hot encoded feature order used during model training.
+It must show a helpful error for invalid input.
+The prediction must be labelled as a model estimate, not a guaranteed result.
+
+Run command:
+py app.py
+
+Local address:
+http://127.0.0.1:5000
