@@ -1,1 +1,26 @@
+Dataset: Student Performance Factors
+Source: https://www.kaggle.com/datasets/lainguyn123/student-performance-factors
 
+Original shape: 6607 rows and 20 columns.
+Numeric columns: 7
+Categorical columns: 13
+
+Missing values found:
+Teacher_Quality: 78
+Parental_Education_Level: 90
+Distance_from_Home: 67
+
+Duplicate rows found: 0
+
+Preprocessing steps:
+1. I made a copy of the original dataset.
+2. I removed exact duplicate rows. No duplicate rows were present.
+3. I filled missing categorical values with the most common value of each column.
+4. I encoded categorical columns into numbers using one-hot encoding.
+5. I saved the processed data as student_performance_cleaned.csv.
+
+After cleaning shape: 6607 rows and 28 columns.
+Missing values after cleaning: 0
+Duplicate rows after cleaning: 0
+
+Prediction target: Exam_Score
