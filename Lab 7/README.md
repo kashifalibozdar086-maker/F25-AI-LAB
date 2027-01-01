@@ -21,3 +21,9 @@ Open the terminal in this folder and run:
 
 ```text
 py campus_helpdesk.py
+
+Example Questions
+I want registration
+I need book from library
+Where can I submit my fee challan?
+What is the weather today?
